@@ -13,7 +13,9 @@ AWS에 네트워크를 직접 만들고, 그 안의 서버에 올린 웹페이�
 | 접속한 날 | 2026-12-21 |
 | 결과 | Nginx 기본 페이지가 정상으로 표시됨 |
 
-![브라우저에서 퍼블릭 IP로 접속한 화면](docs/04-web-access.png)
+| 📷 브라우저에서 `http://13.125.228.134`로 접속한 화면 |
+|:---:|
+| ![브라우저에서 퍼블릭 IP로 접속한 화면](docs/04-web-access.png) |
 
 ## 2. 요청이 웹페이지까지 가는 길
 
@@ -32,7 +34,9 @@ AWS에 네트워크를 직접 만들고, 그 안의 서버에 올린 웹페이�
 
 아래는 만든 네트워크가 서로 연결된 모습입니다.
 
-![VPC 리소스 맵](docs/01-vpc-resource-map.png)
+| 📷 VPC 리소스 맵 |
+|:---:|
+| ![VPC 리소스 맵](docs/01-vpc-resource-map.png) |
 
 라우팅 규칙은 [02-route-table.png](docs/02-route-table.png)에서 볼 수 있습니다.
 
@@ -67,7 +71,9 @@ DuckDNS의 무료 서브도메인 `haru-codyssey.duckdns.org`를 서버에 연�
 | `https://haru-codyssey.duckdns.org` | `200`, 페이지 정상 표시 |
 | `http://haru-codyssey.duckdns.org` | `301`, HTTPS 주소로 자동 이동 |
 
-![HTTPS로 접속한 화면](docs/07-https.png)
+| 📷 `https://haru-codyssey.duckdns.org`로 접속한 화면 |
+|:---:|
+| ![HTTPS로 접속한 화면](docs/07-https.png) |
 
 ### 5-2. Docker 컨테이너로 배포 (보너스 2)
 
@@ -90,19 +96,17 @@ sudo docker run -d --name practice-web -p 127.0.0.1:8080:80 -v /home/ubuntu/site
 
 서버 안에서 `curl -i http://localhost`를 실행해 `200 OK`와 컨테이너 페이지의 `Hello from Docker!`를 확인했습니다.
 
-**컨테이너 실행 상태 (`docker ps`)**
-
-![docker ps 실행 결과](docs/05-docker-ps.png)
-
-**외부 접속 결과**
-
-![퍼블릭 IP로 컨테이너 페이지에 접속한 화면](docs/06-docker-web.png)
+| 📷 컨테이너 실행 상태 (`docker ps`) | 📷 외부 접속 결과 |
+|:---:|:---:|
+| ![docker ps 실행 결과](docs/05-docker-ps.png) | ![퍼블릭 IP로 컨테이너 페이지에 접속한 화면](docs/06-docker-web.png) |
 
 ## 6. 자원 정리
 
 실습에서 만든 서버, 저장 공간, 보안 그룹, 키 페어와 네트워크를 모두 삭제하고 CloudShell에서 다시 조회했습니다. 남아 있는 VPC와 인터넷 게이트웨이는 AWS가 처음부터 만들어 둔 기본 네트워크입니다.
 
-![삭제한 뒤 자원을 조회한 결과](docs/08-cleanup.png)
+| 📷 삭제한 뒤 자원을 조회한 결과 |
+|:---:|
+| ![삭제한 뒤 자원을 조회한 결과](docs/08-cleanup.png) |
 
 ## 7. 문서
 
@@ -113,3 +117,34 @@ sudo docker run -d --name practice-web -p 127.0.0.1:8080:80 -v /home/ubuntu/site
 | [cleanup-checklist.md](docs/cleanup-checklist.md) | 삭제한 자원과 확인 결과 |
 
 키 파일과 비밀번호는 저장소에 넣지 않았습니다.
+
+## 8. 미션 요구사항 확인
+
+### 8-1. 기본 과제
+
+| 완료 | 요구사항 | 확인할 곳 |
+|:---:|---|---|
+| ✅ | VPC 1개와 퍼블릭 서브넷 1개 생성 | [리소스 맵](docs/01-vpc-resource-map.png) |
+| ✅ | 인터넷 게이트웨이를 VPC에 연결 | [리소스 맵](docs/01-vpc-resource-map.png) |
+| ✅ | 라우팅 테이블에 `0.0.0.0/0 → 인터넷 게이트웨이` 추가 | [라우팅 테이블](docs/02-route-table.png) |
+| ✅ | 서버에서 바깥 인터넷으로 통신 | 4. 통신 확인 |
+| ✅ | 퍼블릭 서브넷에 EC2 1대 생성, SSH 접속 | 2. 요청이 웹페이지까지 가는 길, [트러블슈팅](docs/troubleshooting.md)의 서버 터미널 기록 |
+| ✅ | Nginx 설치, 서버 안에서 `curl` 200 응답 | 4. 통신 확인 |
+| ✅ | HTTP 80번은 모두에게, SSH 22번은 내 IP에만 허용 | [보안 그룹](docs/03-security-group.png) |
+| ✅ | 전체 포트를 모두에게 여는 규칙을 만들지 않음 | [보안 그룹](docs/03-security-group.png) |
+| ✅ | 루트 계정 대신 IAM 사용자 사용, 관리자 권한 없음 | 3. 접근 제한 |
+| ✅ | 외부 접속 확인 (A 방식)과 스크린샷 | 1. 외부 접속 결과 |
+| ✅ | 아키텍처 구성도 | [architecture.png](docs/architecture.png) |
+| ✅ | 트러블슈팅 보고서 1건 | [troubleshooting.md](docs/troubleshooting.md) |
+| ✅ | 자원 정리와 삭제 근거 | [cleanup-checklist.md](docs/cleanup-checklist.md) |
+
+### 8-2. 보너스 과제
+
+| 완료 | 요구사항 | 확인할 곳 |
+|:---:|---|---|
+| ✅ | 무료 서브도메인 연결 | 5-1. HTTPS 적용 |
+| ✅ | Let's Encrypt 인증서로 HTTPS 적용 | [HTTPS 접속 화면](docs/07-https.png) |
+| ✅ | EC2에 Docker 설치, 컨테이너로 웹 서비스 실행 | [`docker ps` 화면](docs/05-docker-ps.png) |
+| ✅ | 서버 안에서 `http://localhost` 정상 응답 | 5-2. Docker 컨테이너로 배포 |
+| ✅ | 외부에서 컨테이너 페이지 접속 | [외부 접속 화면](docs/06-docker-web.png) |
+| ✅ | README에 이미지명, 실행 방식, 포트 매핑, 스크린샷 2장 | 5-2. Docker 컨테이너로 배포 |
